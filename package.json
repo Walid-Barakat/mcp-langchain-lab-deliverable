@@ -1,0 +1,8 @@
+{
+  "name": "mcp-langchain-lab",
+  "private": true,
+  "description": "Optional: pre-install the official filesystem MCP server with `npm install`.",
+  "dependencies": {
+    "@modelcontextprotocol/server-filesystem": "^2026.1.14"
+  }
+}

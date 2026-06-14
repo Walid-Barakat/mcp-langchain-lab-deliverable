@@ -1,0 +1,49 @@
+======================================================================
+STEP 2/3  Filesystem server: connect + load tools
+======================================================================
+ 1. read_file - Read the complete contents of a file as text. DEPRECATED: Use read_text_file ins
+ 2. read_text_file - Read the complete contents of a file from the file system as text. Handles vario
+ 3. read_media_file - Read an image or audio file. Returns the base64 encoded data and MIME type. Only
+ 4. read_multiple_files - Read the contents of multiple files simultaneously. This is more efficient than 
+ 5. write_file - Create a new file or completely overwrite an existing file with new content. Use
+ 6. edit_file - Make line-based edits to a text file. Each edit replaces exact line sequences wi
+ 7. create_directory - Create a new directory or ensure a directory exists. Can create multiple nested 
+ 8. list_directory - Get a detailed listing of all files and directories in a specified path. Results
+ 9. list_directory_with_sizes - Get a detailed listing of all files and directories in a specified path, includi
+10. directory_tree - Get a recursive tree view of files and directories as a JSON structure. Each ent
+11. move_file - Move or rename files and directories. Can move files between directories and ren
+12. search_files - Recursively search for files and directories matching a pattern. The patterns sh
+13. get_file_info - Retrieve detailed metadata about a file or directory. Returns comprehensive info
+14. list_allowed_directories - Returns the list of directories that this server is allowed to access. Subdirect
+
+======================================================================
+STEP 3  Direct tool call (no LLM) - list_directory
+======================================================================
+[{'type': 'text', 'text': '[FILE] entso_e_notes.md\n[FILE] grid_balancing_report.md\n[FILE] scada_alarms.txt', 'id': 'lc_588448b7-2949-4656-9de0-b1d9a5ca1fd7'}]
+
+======================================================================
+STEP 5  Custom energy server: tools + RESOURCES
+======================================================================
+tools    : ['get_grid_frequency', 'get_generation_mix', 'estimate_balancing_cost']
+resources: [AnyUrl('energy://glossary'), AnyUrl('energy://grid-codes')]
+
+Resource context:
+### energy://glossary
+TSO: Transmission System Operator, balances supply/demand on the high-voltage grid.
+Frequency: Must stay near 50 Hz in Europe; deviations signal supply/demand imbalance.
+Balancing energy: Reserves activated to correct real-time imbalances.
+Curtailment: Deliberate reduction of renewable output when the grid cannot absorb it.
+SCADA: Supervisory Control And Data Acquisition; monitors/controls substation equipment.
+
+### energy://grid-codes
+Frequency containment reserve (FCR) must respond within 30 seconds.
+Normal frequency band: 49.95 - 50.05 Hz.
+Voltage at transmission level held within +/- 10% of nominal.
+Reactive power import alarm threshold (example substation): 40 MVAr.
+
+======================================================================
+STEP 6  Multi-server client: combined tool count
+======================================================================
+Total tools across both servers: 17
+
+ALL NON-LLM STEPS PASSED ✓ (agent steps need your ANTHROPIC_API_KEY)

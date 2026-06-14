@@ -1,0 +1,7 @@
+SCADA ALARM LOG - SUBSTATION NORD-7
+2026-03-04 02:14:11 WARNING Transformer T2 oil temperature 78C (threshold 75C)
+2026-03-04 02:31:55 INFO Tap changer position adjusted: 12 -> 11
+2026-03-04 03:02:09 ALARM Busbar B differential protection trip
+2026-03-04 03:02:10 ALARM Feeder F4 breaker open
+2026-03-04 03:18:44 INFO Feeder F4 reclosed after fault clearance
+2026-03-04 05:40:22 WARNING Reactive power import exceeding 40 MVAr
